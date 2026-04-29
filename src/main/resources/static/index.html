@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Razorpay Payment</title>
+</head>
+<body>
+
+<h2>Pay with Razorpay</h2>
+
+<button onclick="payNow()">Pay ₹100</button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+function payNow() {
+
+    fetch("/payment/create-order?amount=100", {
+        method: "POST"
+    })
+    .then(res => res.json())
+    .then(order => {
+
+        var options = {
+            "key": "rzp_test_Sios98taw8y2mx",
+            "amount": order.amount,
+            "currency": "INR",
+            "name": "Test Company",
+            "description": "Demo Payment",
+            "order_id": order.id,
+         
+
+            "handler": function (response){
+                alert("Payment Successful");
+                console.log(response);
+            }
+        };
+
+        var rzp = new Razorpay(options);
+        rzp.open();
+    });
+}
+</script>
+
+</body>
+</html>
